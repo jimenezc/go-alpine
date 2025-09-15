@@ -5,31 +5,38 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Alpine.js Side Menu Demo</title>
+    <!-- Alpine Core -->
     <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
     <link rel="stylesheet" href="/static/css/style.css" />
 </head>
 
-<body class="bg-zinc-800 h-screen">
+<body class="bg-zinc-800 h-screen" x-data="{menuOpen: false}">
     <div class="relative h-screen">
         <!-- Main Page-->
-        <main class="h-screen w-screen">
+        <main class="">
             <div class="flex items-center justify-between p-4 bg-zinc-900 shadow-md">
                 <h1 class="text-xl text-gray-100 font-bold">Dreams of Code Alpine Demo</h1>
             </div>
 
+            <!-- Hide Button -->
             <div class="h-full w-1/3 p-4">
-                <button onclick="toggleMenu()"
-                    class="text-red-800 font-semibold hover:text-gray-900 focus:outline-none px-4 py-2 bg-indigo-400 hover:bg-indigo-400/80 rounded">
+                <button @click="menuOpen = !menuOpen" x-text="menuOpen ? 'Hide Menu' : 'Show Menu'"
+                    x-bind:class="menuOpen ? 'bg-indigo-400 hover:bg-indigo-400/80' : 'bg-pink-400 hover:bg-pink-400/80'"
+                    class="text-gray-800 font-semibold hover:text-gray-900 focus:outline-none px-4 py-2 rounded transition-colors duration-200">
                     Hide Menu
                 </button>
             </div>
         </main>
 
         <!-- Side Menu -->
-        <aside
+        <aside x-cloak x-show="menuOpen" x-transition:enter="transition ease-out duration-200"
+            x-transition:enter-start="translate-x-full" x-transition:enter-end="translate-x-0"
+            x-transition:leave="transition ease-in duration-200" x-transition:leave-start="translate-x-0"
+            x-transition:leave-end="translate-x-full"
             class="fixed top-0 right-0 w-1/2 h-full bg-zinc-950 shadow-lg z-30 flex flex-col justify-between text-gray-200">
             <div class="p-4">
-                <button class="text-zinc-400 hover:text-zinc-100 focus:outline-none">
+                <!-- X Button -->
+                <button @click="menuOpen = false" class="text-zinc-400 hover:text-zinc-100 focus:outline-none">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"
                         data-slot="icon" class="w-8 h-8 hover:text-zinc-500 dark:hover:text-zinc-300">
                         <path
